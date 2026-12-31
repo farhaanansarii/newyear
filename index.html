@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Fav One</title>
+<meta name="claude:search" content="A pink New Year greeting page for Fav One from Tejuu. Visitors unlock it, shuffle randomly arranged photo frames and can swap in their own photos.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Great+Vibes&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3f1730;--rose:#b02858;--soft:#7a4a64;--card:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:linear-gradient(#fff6f5,#f9d6df) fixed #f9d6df;overflow-x:hidden}
+.dot{position:fixed;border-radius:50%;background:#f5a9c033;pointer-events:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(10px,2vw,20px)}
+button{font:800 .85rem Nunito,sans-serif;color:var(--ink);background:#fff9;border:1px solid #8a5a75;border-radius:99px;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid #3f1730;outline-offset:3px}
+.fill{background:var(--rose);border-color:var(--rose);color:#fff}
+main{position:relative;max-width:640px;margin:auto;padding:0 16px 32px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.kick{color:var(--rose);font-weight:800;font-size:.85rem}
+h1{font:700 clamp(2rem,8vw,2.9rem)/1.1 Fredoka,sans-serif}
+h1 b{color:var(--rose)}
+h1 span{display:block;font:400 1.3em/1 'Great Vibes',cursive;color:var(--rose)}
+#wall{position:relative;width:min(100%,520px);aspect-ratio:4/3}
+.f{position:absolute;background:var(--card);padding:6px 6px 22px;box-shadow:0 8px 20px #6b1d4330;border:0;border-radius:4px;transition:all .6s cubic-bezier(.3,1.3,.5,1)}
+.f img{display:block;width:100%;height:100%;object-fit:cover}
+.f.tape::before{content:"";position:absolute;top:-9px;left:30%;width:40%;height:18px;background:#f2b8c6cc;transform:rotate(-4deg)}
+.f.gold{padding:6px;border:4px solid #d9a45b}
+.f.thin{padding:10px}
+.f:hover{z-index:9}
+.from{background:#fff;padding:9px 18px;border-radius:99px;font-weight:800;font-size:.9rem}
+#open{font-size:1.05rem;padding:15px 24px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#msg{color:var(--soft);min-height:3em;display:flex;align-items:center;justify-content:center}
+#two{display:none;min-height:80vh;justify-content:center;cursor:pointer;isolation:isolate}
+#two::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 30%,#ffd2a840 0 6deg,transparent 6deg 16deg);-webkit-mask:radial-gradient(circle at 50% 30%,#000,transparent 75%);mask:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+#solo{position:relative;width:min(60vw,220px);aspect-ratio:1}
+#solo .f{position:absolute;inset:0}
+#cats{position:absolute;right:-28px;bottom:-18px;font-size:3rem;z-index:2}
+#two h2{font:400 clamp(2.6rem,11vw,4rem)/1.15 'Great Vibes',cursive;color:#a3244f;margin-top:12px}
+.year{display:flex;align-items:center;gap:12px;font:700 clamp(2.8rem,12vw,3.6rem) Fredoka,sans-serif;color:var(--rose)}
+.year i{display:inline-block;font:700 .8rem/32px Fredoka,sans-serif;font-style:normal;width:25px;height:32px;margin:0 1px;border-radius:50%;background:#f7a8bc;color:#3f1730}
+.year i:nth-child(2){background:#c9b6f2}.year i:nth-child(3){background:#aee3cc}.year i:nth-child(4){background:#f6cd6b}
+.kiss{position:fixed;font-size:2rem;pointer-events:none;animation:up 1s forwards;z-index:20}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.f{transition:none}}
+#env{perspective:900px}
+.back,.sheet,.pocket,.flap{position:absolute;inset:0;border-radius:5px}
+.back{background:#dfb3c1}
+.sheet{inset:6% 6% 8%;z-index:1;background:#fdf8ef;font:400 2rem 'Great Vibes',cursive;color:#c2185b;padding-top:10px;transition:transform .8s .7s ease-in-out}
+.pocket{z-index:2;background:linear-gradient(25deg,#eccad4,#f8dbe3);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{z-index:3;height:57%;background:linear-gradient(#fae3ea,#efc9d4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease-in-out,z-index 0s .35s}
+#seal{z-index:4;transition:opacity .25s,scale .25s}
+#env.open #seal{opacity:0;scale:1.5;pointer-events:none}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .sheet{transform:translateY(-55%)}
+#env.open{margin-top:110px!important}
+#env{transition:margin .7s}
+#paper{width:100%;max-width:520px;text-align:left;padding:32px clamp(20px,7vw,44px);border-radius:6px;line-height:1.75;font-weight:500;font-size:1.05rem;box-shadow:0 16px 40px #6b1d4330;background:linear-gradient(transparent 49.7%,#0000000d 50%,#fff9 50.4%,transparent 51%),linear-gradient(#fdfaf6,#f7ecdf);transform-origin:top;animation:unfold 1.1s cubic-bezier(.2,.8,.3,1) both}
+#paper h2,#paper .sign{font:400 2.7rem 'Great Vibes',cursive;color:#c2185b}
+#paper p{margin-top:18px}
+#paper .sign{text-align:right;text-decoration:underline wavy 1px;text-underline-offset:12px;padding-bottom:10px}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) translateY(50px) rotateX(-75deg) scale(.85)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#paper{animation:none}.sheet,.flap,#env{transition:none!important}}
+#yes,#no{padding:.8em 1.1em;transition:font-size .25s}
+#yes{font-size:1rem}
+#lock{display:none}
+body.locked header,body.locked main{display:none!important}
+body.locked #lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:90vh;padding:16px;text-align:center}
+#pw{font:700 1.1rem Nunito,sans-serif;text-align:center;color:var(--ink);background:#fff;border:2px solid var(--rose);border-radius:99px;padding:12px 18px;width:min(100%,260px)}
+#err{color:var(--rose);font-weight:800;min-height:1.5em}
+@keyframes pop{from{opacity:0;translate:0 26px;scale:.9}}
+main>*,#lock>*,article>*,section>*,#wall>.f{animation:pop .7s cubic-bezier(.2,.8,.3,1.2) backwards}
+:is(main,#lock,article,section,#wall)>:nth-child(2){animation-delay:.2s}
+:is(main,#lock,article,section,#wall)>:nth-child(3){animation-delay:.4s}
+:is(main,#lock,article,section,#wall)>:nth-child(4){animation-delay:.6s}
+:is(main,#lock,article,section,#wall)>:nth-child(5){animation-delay:.8s}
+:is(main,#lock,article,section,#wall)>:nth-child(6){animation-delay:1s}
+:is(main,#lock,article,section,#wall)>:nth-child(n+7){animation-delay:1.2s}
+@media(prefers-reduced-motion:reduce){main>*,#lock>*,article>*,section>*,#wall>.f{animation:none!important}}
+#card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,400px);margin-top:60px;padding:0 24px 20px;border-radius:28px;background:#fffd;border:2px solid #f3b7c8;box-shadow:0 24px 60px #6b1d4340}
+#card h1{font-size:1.7rem}
+#peek{display:flex;justify-content:center;margin-top:-55px}
+#peek img{width:92px;height:110px;object-fit:cover;background:#fff;padding:5px 5px 18px;box-shadow:0 8px 18px #6b1d4340;rotate:-12deg}
+#peek img:nth-child(2){rotate:2deg;translate:0 -14px;z-index:1}
+#peek img:nth-child(3){rotate:12deg}
+.seal{display:grid;place-items:center;width:64px;height:64px;margin-top:-30px;z-index:2;border-radius:50%;background:var(--rose);border:5px double #f3b7c8;font-size:1.6rem}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#hearts i{position:absolute;bottom:-40px;font-style:normal;color:#e8739b;opacity:.6;animation:float linear infinite}
+@keyframes float{to{transform:translateY(-110vh) rotate(40deg)}}
+#card.no{animation:shake .4s}
+@keyframes shake{25%,75%{translate:-10px}50%{translate:10px}}
+@media(prefers-reduced-motion:reduce){#hearts{display:none}#card.no{animation:none}}
+.spark{position:fixed;left:50%;top:50%;z-index:30;pointer-events:none;animation:burst 1.6s cubic-bezier(.15,.7,.4,1) both}
+@keyframes burst{from{transform:translate(0,0) scale(.3);opacity:1}70%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.3) rotate(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.spark{display:none}}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:#fff}
+body.locked #music{display:none}
+</style></head><body class="locked">
+<i class="dot" style="width:110px;height:110px;left:7%;top:55%"></i><i class="dot" style="width:90px;height:90px;right:10%;top:17%;background:#c9a9f533"></i><i class="dot" style="width:105px;height:105px;right:16%;top:70%;background:#c9a9f533"></i>
+<div id="lock">
+<div id="hearts" aria-hidden="true"></div>
+<section id="card">
+<div id="peek" aria-hidden="true"></div>
+<div class="seal" aria-hidden="true">🔒</div>
+<h1>Fav One, ye sirf tumhare liye hai</h1>
+<label for="pw">Apna secret password daalo</label>
+<input id="pw" type="password" autocomplete="off" autocapitalize="none" placeholder="♥ ♥ ♥ ♥ ♥">
+<button class="fill" id="unlock">Mera surprise dekho 🎁</button>
+<p id="err" role="alert"></p>
+</section>
+</div>
+<button id="music">🔊 Music</button>
+<header><button id="count" aria-label="Page number">♥ 1 / 4</button><button class="fill" id="add">+ Add your photos</button></header>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<main id="one">
+<p class="kick">♥ Midnight pe milte hain? ♡</p>
+<h1>Happy <b>New Year</b><span>Fav One</span></h1>
+<div id="wall"></div>
+<button id="mix">↻ Shuffle frames</button>
+<p id="msg" aria-live="polite">Bas thoda sa aur. I’m counting too.</p>
+<p class="from">From Tejuu · no app needed ✓</p>
+<button class="fill" id="open">Open your first wish ♥</button>
+<div class="row" id="times"><button>3 days before</button><button>23:59:50</button><button class="fill">After midnight</button></div>
+</main>
+<main id="two">
+<div id="solo"></div>
+<h2>Happy New Year,<br>Fav One</h2>
+<p>12:00, and you were my first thought.</p>
+<div class="year">2027 <span aria-hidden="true"><i>2</i><i>0</i><i>2</i><i>7</i></span></div>
+<p class="kick">tap anywhere to kiss back 💋</p>
+<button class="fill" id="letter">Open your letter ♥</button>
+</main>
+<main id="three" style="display:none;padding-top:5vh">
+<p class="kick">♥ Sealed with love</p>
+<h1 style="font-size:2rem">A letter for you</h1>
+<div id="env" style="position:relative;width:min(100%,380px);aspect-ratio:3/2;margin-top:24px;filter:drop-shadow(0 14px 18px #6b1d4340)">
+<span aria-hidden="true" style="position:absolute;right:0;top:-32px;font-size:1.6rem">💌</span>
+<div class="back"></div><div class="sheet">Dear Fav One,</div><div class="pocket"></div><div class="flap"></div>
+<button id="seal" class="fill" aria-label="Open the letter" style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:58px;height:58px;padding:0;border:5px double #f3b7c8;border-radius:50%;font:400 2rem 'Great Vibes',cursive">T</button>
+</div>
+<p id="hint">Tap the seal to open</p>
+<article id="paper" hidden>
+<h2>Dear Fav One,</h2>
+<p>Happy New Year to my favorite person in the world! I don't think I say it enough, but I notice all the little things you do for us, and I appreciate you more than words can ever express. Thank you for standing by me through the highs and the lows of 2026 and always knowing how to make me smile. I can't wait to see what 2027 brings for us-I'm so lucky to call you mine</p>
+<p class="sign">Tejuu</p>
+</article>
+<button class="fill" id="ask" hidden>One last question ♥</button>
+</main>
+<main id="four" style="display:none;min-height:80vh;justify-content:center">
+<section style="width:min(100%,420px);background:#fffc;border-radius:22px;padding:28px 18px;box-shadow:0 14px 36px #6b1d4326">
+<div aria-hidden="true" style="font-size:2.8rem">💑</div>
+<h2 id="q" aria-live="polite" style="font:700 1.7rem/1.3 Fredoka,sans-serif">Will you be my 2027… and every year after?</h2>
+<div class="row" style="align-items:center;margin-top:28px;min-height:90px"><button class="fill" id="yes">Haan, obviously ❤️</button><button id="no">Soch lo 🙈</button></div>
+</section>
+<button id="again">↻ Start again</button>
+</main>
+<script>
+// Photos HTML file ke saath, usi folder mein rakhni hain
+const pics=['1.jfif','2.jfif','3.jfif','4.jfif'];
+const $=id=>document.getElementById(id),wall=$('wall'),r=(a,b)=>a+Math.random()*(b-a);
+const frames=pics.map((s,i)=>{const d=document.createElement('div'),m=new Image;m.src=s;m.alt='Memory '+(i+1);d.append(m);wall.append(d);return d});
+function mix(){
+ const slots=[[2,2],[52,0],[5,50],[50,49]].sort(()=>Math.random()-.5);
+ frames.forEach((d,i)=>{d.className='f '+['','tape','gold','thin'][Math.random()*4|0];
+  const w=r(39,45);Object.assign(d.style,{left:slots[i][0]+r(-2,3)+'%',top:slots[i][1]+r(-1,3)+'%',width:w+'%',height:r(45,50)+'%',transform:`rotate(${r(-9,9)}deg)`})})
+}
+mix();$('mix').onclick=mix;
+$('add').onclick=()=>$('file').click();
+$('file').onchange=e=>[...e.target.files].slice(0,4).forEach((f,i)=>frames[i].querySelector('img').src=URL.createObjectURL(f));
+function show(n){['one','two','three','four'].forEach((id,i)=>$(id).style.display=i==n-1?'flex':'none');$('count').textContent=`♥ ${n} / 4`;$('add').hidden=n>1;scrollTo(0,0)}
+let timer;function sealed(s){clearTimeout(timer);if(s)$('env').classList.remove('open');$('env').style.display=s?'block':'none';$('hint').hidden=!s;$('paper').hidden=s;$('ask').hidden=s}
+$('letter').onclick=()=>{sealed(true);show(3)};
+$('seal').onclick=()=>{$('env').classList.add('open');$('hint').hidden=true;timer=setTimeout(()=>sealed(false),1900)};
+$('open').onclick=()=>{const d=document.createElement('div');d.className='f '+['','tape','gold','thin'][Math.random()*4|0];d.style.transform=`rotate(${r(-7,7)}deg)`;d.append(frames[Math.random()*4|0].querySelector('img').cloneNode());const c=document.createElement('span');c.id='cats';c.textContent='🐱🐈';$('solo').replaceChildren(d,c);show(2)};
+$('two').onclick=e=>{if(e.target.closest('button'))return;const k=document.createElement('span');k.className='kiss';k.textContent='💋';k.style.left=e.clientX-16+'px';k.style.top=e.clientY-16+'px';document.body.append(k);setTimeout(()=>k.remove(),1000)};
+const t=['3 din baaki. I’m already counting.','10… 9… 8… bas aa gaya!','Happy New Year! Pehli wish tumhari.'];
+[...$('times').children].forEach((b,i,a)=>b.onclick=()=>{a.forEach(x=>x.className='');b.className='fill';$('msg').textContent=t[i]});
+let y=1,x=.85;function size(){$('yes').style.fontSize=y+'rem';$('no').style.fontSize=x+'rem'}
+function dodge(){y=Math.min(y+.15,1.9);x=Math.max(x-.1,.45);size()}
+$('no').onpointerenter=e=>{if(e.pointerType=='mouse')dodge()};$('no').onclick=dodge;
+$('ask').onclick=()=>{y=1;x=.85;size();$('q').textContent='Will you be my 2027… and every year after?';$('no').hidden=false;show(4)};
+$('yes').onclick=()=>{$('q').textContent='Yay! Pakka wala haan. Happy New Year, Fav One 🎉';$('no').hidden=true};
+$('again').onclick=()=>{show(1);mix()};
+function unlock(){if($('pw').value.trim().toLowerCase()=='tejuu'){document.body.classList.remove('locked');if(!ac)play(true);scrollTo(0,0)}else{const c=$('card');c.classList.remove('no');void c.offsetWidth;c.classList.add('no');$('err').textContent='Galat password. Dobara try karo.';$('pw').value='';$('pw').focus()}}
+$('unlock').onclick=unlock;$('pw').onkeydown=e=>{if(e.key=='Enter')unlock()};
+[1,0,3].forEach(i=>{const m=new Image;m.src=pics[i];m.alt='';$('peek').append(m)});
+for(let i=0;i<16;i++){const h=document.createElement('i');h.textContent='♥';h.style.cssText=`left:${r(0,97)}%;font-size:${r(12,30)}px;animation-duration:${r(7,14)}s;animation-delay:-${r(0,12)}s`;$('hearts').append(h)}
+function sparkle(){for(let i=0;i<90;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✨','✦','♥','⭐'][i%4];const a=r(0,6.28),d=r(80,Math.max(innerWidth,innerHeight)*.6);s.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;font-size:${r(12,30)}px;color:${['#e0a526','#b02858','#f06292','#8e6bd8'][i%4]};animation-delay:${r(0,.5)}s`;document.body.append(s);setTimeout(()=>s.remove(),2300)}}
+$('yes').addEventListener('click',sparkle);
+let ac,loop,step=0;
+const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
+function note(f,at,len,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.08);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+len)}
+function bar(){const c=chords[step++%4],t=ac.currentTime+.05;note(c[0]/2,t,3.8,.07);[0,1,2,3,2,1,3,2].forEach((k,i)=>note(c[k]*2,t+i*.45,1.6,.045))}
+function play(on){clearInterval(loop);if(on){ac=new (window.AudioContext||window.webkitAudioContext)();bar();loop=setInterval(bar,3600)}else if(ac){ac.close();ac=null}$('music').textContent=on?'🔊 Music':'🔇 Music'}
+$('music').onclick=()=>play(!ac);
+</script></body></html>
