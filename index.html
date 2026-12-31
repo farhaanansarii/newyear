@@ -100,7 +100,7 @@ body.locked #music{display:none}
 <section id="card">
 <div id="peek" aria-hidden="true"></div>
 <div class="seal" aria-hidden="true">🔒</div>
-<h1>Fav One, ye sirf tumhare liye hai</h1>
+<h1>Fav One for you</h1>
 <label for="pw">Apna secret password daalo</label>
 <input id="pw" type="password" autocomplete="off" autocapitalize="none" placeholder="♥ ♥ ♥ ♥ ♥">
 <button class="fill" id="unlock">Mera surprise dekho 🎁</button>
@@ -169,7 +169,7 @@ function show(n){['one','two','three','four'].forEach((id,i)=>$(id).style.displa
 let timer;function sealed(s){clearTimeout(timer);if(s)$('env').classList.remove('open');$('env').style.display=s?'block':'none';$('hint').hidden=!s;$('paper').hidden=s;$('ask').hidden=s}
 $('letter').onclick=()=>{sealed(true);show(3)};
 $('seal').onclick=()=>{$('env').classList.add('open');$('hint').hidden=true;timer=setTimeout(()=>sealed(false),1900)};
-$('open').onclick=()=>{const d=document.createElement('div');d.className='f '+['','tape','gold','thin'][Math.random()*4|0];d.style.transform=`rotate(${r(-7,7)}deg)`;d.append(frames[Math.random()*4|0].querySelector('img').cloneNode());const c=document.createElement('span');c.id='cats';c.textContent='🐱🐈';$('solo').replaceChildren(d,c);show(2)};
+$('open').onclick=()=>{const d=document.createElement('div');d.className='f '+['','tape','gold','thin'][Math.random()*4|0];d.style.transform=`rotate(${r(-7,7)}deg)`;d.append(frames[Math.random()*4|0].querySelector('img').cloneNode());const c=document.createElement('span');c.id='cats';c.textContent='';$('solo').replaceChildren(d,c);show(2)};
 $('two').onclick=e=>{if(e.target.closest('button'))return;const k=document.createElement('span');k.className='kiss';k.textContent='💋';k.style.left=e.clientX-16+'px';k.style.top=e.clientY-16+'px';document.body.append(k);setTimeout(()=>k.remove(),1000)};
 const t=['3 din baaki. I’m already counting.','10… 9… 8… bas aa gaya!','Happy New Year! Pehli wish tumhari.'];
 [...$('times').children].forEach((b,i,a)=>b.onclick=()=>{a.forEach(x=>x.className='');b.className='fill';$('msg').textContent=t[i]});
